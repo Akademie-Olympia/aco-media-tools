@@ -1,0 +1,13 @@
+[package]
+name = "aco-edit"
+description = "ACO Editor: small text editor (GtkSourceView)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+adw.workspace = true
+gtk.workspace = true
+aco-common.workspace = true
+sourceview5.workspace = true

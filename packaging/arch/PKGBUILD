@@ -1,0 +1,39 @@
+# Native apps: built from source with cargo, following the Arch Rust package guidelines.
+pkgname=aco-arch-dotfiles-media-tools
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='ACO media tools: music, video, images, PDF and a small editor (Rust, GTK 4, libadwaita)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/Akademie-Olympia/aco-media-tools'
+license=('MIT')
+depends=('gtk4' 'libadwaita' 'glibc' 'gcc-libs'
+         'gstreamer' 'gst-plugins-base' 'gst-plugins-good' 'gst-plugins-bad' 'gst-libav' 'gst-plugin-gtk4'
+         'poppler-glib' 'gtksourceview5' 'gdk-pixbuf2')
+makedepends=('cargo' 'git')
+optdepends=('webp-pixbuf-loader: WebP pictures in Bilder'
+            'libheif: HEIC/AVIF pictures in Bilder'
+            'gst-plugins-ugly: more audio and video formats')
+source=("aco-media-tools::git+https://github.com/Akademie-Olympia/aco-media-tools.git#branch=main")
+sha256sums=('SKIP')
+
+prepare() {
+    cd aco-media-tools
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd aco-media-tools
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+    cargo build --frozen --release --workspace
+}
+
+package() {
+    cd aco-media-tools
+    local app
+    for app in music video images pdf edit; do
+        install -Dm755 "target/release/aco-$app" "$pkgdir/usr/bin/aco-$app"
+    done
+    install -Dm644 -t "$pkgdir/usr/share/applications" data/*.desktop
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
