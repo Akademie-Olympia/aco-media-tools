@@ -2,7 +2,7 @@
 pkgname=aco-arch-dotfiles-media-tools
 pkgver=0.1.0
 pkgrel=1
-pkgdesc='ACO media tools: Musik, Video and Bilder (meta package)'
+pkgdesc='ACO media tools: Music, Video and Images (meta package)'
 arch=('any')
 url='https://github.com/Akademie-Olympia/aco-media-tools'
 license=('MIT')
